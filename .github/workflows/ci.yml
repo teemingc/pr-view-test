@@ -1,0 +1,16 @@
+name: CI
+on: pull_request
+jobs:
+  pass:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "hello"
+  fail:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "::error file=src/a.js,line=5::Example problem" && exit 1
+  slow:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "first step done"
+      - run: sleep 420
