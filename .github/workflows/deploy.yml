@@ -1,0 +1,8 @@
+name: Deploy
+on: pull_request
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: prod
+    steps:
+      - run: echo deployed
