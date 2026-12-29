@@ -1,0 +1,13 @@
+name: Bot PR
+on: workflow_dispatch
+permissions: { contents: write, pull-requests: write }
+jobs:
+  open:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          git config user.name bot; git config user.email bot@example.com
+          git switch -c bot-branch; echo bot > src/bot.txt; git add -A; git commit -m "Bot change"; git push origin bot-branch
+          gh pr create --title "Bot target" --body "Opened by a workflow." --base main --head bot-branch
